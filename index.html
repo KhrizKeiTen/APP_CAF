@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi App Android - Descarga Oficial</title>
+  <meta name="description" content="Descarga la última versión oficial de nuestra aplicación para Android." />
+  <meta name="theme-color" content="#0f172a" />
+
+  <!-- Soporte PWA para iOS y Android -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Mi App" />
+  <link rel="apple-touch-icon" href="icono.png" />
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --success: #10b981;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 2rem 1rem 4rem;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .app-icon {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #38bdf8, #6366f1);
+      margin: 0 auto 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      box-shadow: 0 12px 28px rgba(56, 189, 248, 0.25);
+    }
+
+    h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
+    .subtitle { color: var(--muted); font-size: 1.05rem; max-width: 560px; margin: 0 auto; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .stat-box {
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .stat-value {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .btn-download {
+      display: block;
+      width: 100%;
+      background: var(--success);
+      color: #ffffff;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.15rem;
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-download:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-download.disabled { background: var(--border); pointer-events: none; }
+
+    .release-notes {
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    .release-notes strong { color: var(--text); }
+
+    h2 {
+      font-size: 1.25rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    ol, ul { padding-left: 1.25rem; color: var(--muted); }
+    li { margin-bottom: 0.45rem; }
+    li strong { color: var(--text); }
+
+    .ios-note {
+      border-left: 4px solid var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+      padding: 0.85rem 1rem;
+      border-radius: 0 8px 8px 0;
+      margin-top: 0.75rem;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="app-icon">📱</div>
+      <h1 id="app-title">Nombre de tu App</h1>
+      <p class="subtitle">Descripción breve de qué hace tu aplicación y cómo ayuda a tus usuarios. Siempre actualizada directamente desde aquí.</p>
+    </header>
+
+    <main>
+      <section class="card">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-value" id="version-value">--</div>
+            <div class="stat-label">Última versión</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="downloads-value">--</div>
+            <div class="stat-label">Descargas totales</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value" id="date-value">--</div>
+            <div class="stat-label">Actualizada el</div>
+          </div>
+        </div>
+
+        <a id="download-btn" class="btn-download disabled" href="#">
+          Cargando última versión...
+        </a>
+
+        <div class="release-notes">
+          <strong>Novedades de esta versión:</strong>
+          <p id="release-body" style="margin-top: 0.35rem;">Consultando información en GitHub...</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>🤖 Cómo instalar o actualizar en Android</h2>
+        <ol>
+          <li>Pulsa el botón verde <strong>Descargar última versión (.apk)</strong>.</li>
+          <li>Abre el archivo descargado desde tus notificaciones o la carpeta <em>Descargas</em>.</li>
+          <li>Si Android te lo pide, activa <strong>"Permitir instalar apps desconocidas"</strong> para tu navegador.</li>
+          <li>Pulsa <strong>Instalar</strong> (o <strong>Actualizar</strong>). No necesitas borrar la versión anterior.</li>
+        </ol>
+      </section>
+
+      <section class="card">
+        <h2>🍎 ¿Usas iPhone o iPad (iOS)?</h2>
+        <p style="color: var(--muted); font-size: 0.95rem;">
+          Puedes agregar esta página a tu pantalla de inicio para abrirla como si fuera una app:
+        </p>
+        <ol style="margin-top: 0.6rem;">
+          <li>Abre esta página en <strong>Safari</strong>.</li>
+          <li>Toca el botón <strong>Compartir</strong> (el cuadrado con la flecha hacia arriba).</li>
+          <li>Selecciona <strong>Agregar a pantalla de inicio</strong> y pulsa <strong>Agregar</strong>.</li>
+        </ol>
+        <div class="ios-note">
+          Nota: El instalador <code>.apk</code> solo funciona en dispositivos Android.
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      &copy; <span id="year"></span> Mi App &bull; Alojada de forma segura en GitHub Pages
+    </footer>
+  </div>
+
+  <script>
+    // =====================================================
+    // CAMBIAR_AQUI: Pon tu usuario y el nombre de tu repo
+    // =====================================================
+    const GITHUB_USER = "KhrizKeiTen";
+    const GITHUB_REPO = "APP_CAF";
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    async function cargarDatosDesdeGitHub() {
+      const btn = document.getElementById("download-btn");
+      const versionEl = document.getElementById("version-value");
+      const downloadsEl = document.getElementById("downloads-value");
+      const dateEl = document.getElementById("date-value");
+      const bodyEl = document.getElementById("release-body");
+
+      try {
+        // 1. Obtener todas las releases para sumar el total histórico de descargas
+        const resAll = await fetch(`https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/releases`);
+        if (!resAll.ok) throw new Error("No se encontraron releases");
+        const releases = await resAll.json();
+
+        if (!releases.length) {
+          btn.textContent = "Próximamente disponible";
+          bodyEl.textContent = "Aún no se ha publicado ningún archivo .apk en Releases.";
+          return;
+        }
+
+        let totalDescargas = 0;
+        releases.forEach(rel => {
+          rel.assets.forEach(asset => {
+            if (asset.name.toLowerCase().endsWith(".apk")) {
+              totalDescargas += asset.download_count;
+            }
+          });
+        });
+
+        // 2. Datos de la última release
+        const latest = releases[0];
+        const apkAsset = latest.assets.find(a => a.name.toLowerCase().endsWith(".apk"));
+
+        versionEl.textContent = latest.tag_name || "v1.0";
+        downloadsEl.textContent = totalDescargas.toLocaleString("es-CO");
+
+        const fecha = new Date(latest.published_at);
+        dateEl.textContent = fecha.toLocaleDateString("es-CO", { day: "2-digit", month: "short", year: "numeric" });
+        bodyEl.textContent = latest.body ? latest.body : "Mejoras de estabilidad y corrección de errores.";
+
+        if (apkAsset) {
+          btn.href = apkAsset.browser_download_url;
+          btn.textContent = `Descargar última versión (${latest.tag_name})`;
+          btn.classList.remove("disabled");
+        } else {
+          btn.textContent = "Archivo .apk no encontrado en la última versión";
+        }
+      } catch (err) {
+        btn.textContent = "Error al conectar con GitHub";
+        bodyEl.textContent = "Verifica que el usuario, el nombre del repositorio y que el repositorio sea Público.";
+        console.error(err);
+      }
+    }
+
+    cargarDatosDesdeGitHub();
+
+    // Registrar Service Worker para PWA
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+  </script>
+</body>
+</html>
